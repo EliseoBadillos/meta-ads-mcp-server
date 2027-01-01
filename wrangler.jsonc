@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "meta-ads-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Bundles the script the upload page uses to extract audio.
+  "build": { "command": "npm run build:client", "watch_dir": "src/client" },
+  "workers_dev": true,
+  "preview_urls": false,
+  // Request logs would record URLs, and the access key is part of the URL.
+  "observability": { "enabled": false },
+  "r2_buckets": [{ "binding": "VIDEOS", "bucket_name": "meta-ads-videos" }],
+  "vars": {
+    "GRAPH_VERSION": "v27.0",
+    // OpenRouter models, tried in order. Most charge per second of audio, so the model sets the cost.
+    "TRANSCRIBE_MODELS": "openai/whisper-large-v3,openai/whisper-large-v3-turbo,elevenlabs/scribe-v2",
+    // Only for videos over 25 MB with no extracted audio: these models download from a link.
+    "TRANSCRIBE_URL_MODELS": "elevenlabs/scribe-v2,assemblyai/universal-3-6-pro,deepgram/nova-3"
+  }
+}
